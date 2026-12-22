@@ -91,7 +91,7 @@ changelog-check:
 # Reproducible workflow gate, including on untrusted PRs without credentials.
 # Also run zizmor online during maintenance to check remote action metadata.
 # Upgrade and re-pin actions first with: GITHUB_TOKEN=$$(gh auth token) gha-update
-ZIZMOR ?= uvx zizmor@1.31.0
+ZIZMOR ?= uvx zizmor@1.33.1
 .PHONY: workflows-check
 workflows-check:
 	$(GO) run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/*.yml

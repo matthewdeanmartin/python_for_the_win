@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@v7.1.0
         with:
-          go-version: '1.27.2'
+          go-version: '1.27.5'
       - run: go mod verify
       - run: make security
       - run: go vet ./...
@@ -52,7 +52,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@v7.1.0
         with:
-          go-version: '1.27.2'
+          go-version: '1.27.5'
       - run: go test -tags integration -timeout 10m ./...
   changelog:
     runs-on: ubuntu-latest
@@ -71,7 +71,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@v7.1.0
         with:
-          go-version: '1.27.2'
+          go-version: '1.27.5'
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
@@ -95,7 +95,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-go@v7.1.0
         with:
-          go-version: '1.27.2'
+          go-version: '1.27.5'
           cache: false # Release-like artifacts must not depend on a poisonable cache.
       - uses: goreleaser/goreleaser-action@v7.3.0
         with:
