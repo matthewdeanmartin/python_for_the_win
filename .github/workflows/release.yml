@@ -31,12 +31,12 @@ jobs:
     outputs:
       branch: ${{ steps.release.outputs.branch }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
       - name: Move [Unreleased] into the release, push a branch and open a PR
@@ -68,7 +68,7 @@ jobs:
     permissions:
       contents: read # Download the release's files.
     steps:
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - name: Check checksums, the built commit, and the wheels
@@ -103,12 +103,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.whl' --dir dist/wheels
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
       - name: Validate metadata before uploading
         run: uvx twine@7.0.0 check --strict dist/wheels/*
-      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
         with:
           packages-dir: dist/wheels
 
@@ -120,7 +120,7 @@ jobs:
     permissions:
       contents: write # Push the manifest to the release PR branch.
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           ref: ${{ needs.bump.outputs.branch }}
